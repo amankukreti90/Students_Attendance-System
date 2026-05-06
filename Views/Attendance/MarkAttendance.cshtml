@@ -1,0 +1,61 @@
+@model StudentAttendanceManager.ViewModels.MarkAttendanceViewModel
+@{
+    ViewData["Title"] = "Mark attendance";
+    var attendanceDay = Model.AttendanceDate.Date;
+}
+
+<h1 class="mb-3">Mark attendance</h1>
+
+<p class="text-muted mb-4">
+    Attendance is saved for today automatically:
+    <strong>@attendanceDay.ToString("MMMM d, yyyy")</strong>.
+    Put a tick in <strong>Present</strong> for each student who is present; leave blank for absent.
+</p>
+
+<form asp-action="MarkAttendance" method="post" novalidate>
+    @Html.ValidationSummary(false, "", new { @class = "text-danger mb-3" })
+
+    <input type="hidden" asp-for="AttendanceDate" />
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th scope="col" style="width: 52px;" class="text-center">Present</th>
+                    <th scope="col">Full name</th>
+                    <th scope="col">Roll number</th>
+                    <th scope="col">Department</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.Rows.Count; i++)
+                {
+                    <tr>
+                        <td class="text-center">
+                            <input type="hidden" asp-for="Rows[i].StudentId" />
+                            <div class="form-check d-flex justify-content-center mb-0">
+                                <input asp-for="Rows[i].IsPresent" class="form-check-input" />
+                            </div>
+                            <span asp-validation-for="Rows[i].IsPresent" class="text-danger d-block small"></span>
+                        </td>
+                        <td>
+                            <span class="fw-medium">@Model.Rows[i].Name</span>
+                        </td>
+                        <td>@Model.Rows[i].RollNumber</td>
+                        <td>@Model.Rows[i].Department</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!Model.Rows.Any())
+    {
+        <p class="text-muted">Add students before marking attendance.</p>
+    }
+    else
+    {
+        <button type="submit" class="btn btn-primary mt-3">Save attendance</button>
+        <a asp-action="Index" class="btn btn-outline-secondary mt-3 ms-2">View history</a>
+    }
+</form>

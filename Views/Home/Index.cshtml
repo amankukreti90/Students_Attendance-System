@@ -1,0 +1,46 @@
+﻿@model StudentAttendanceManager.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var today = DateTime.Today.ToString("MMMM d, yyyy");
+}
+
+<div class="mb-4">
+    <h1 class="display-6">Dashboard</h1>
+    <p class="text-muted mb-0">Live summary for <strong>@today</strong>.</p>
+</div>
+
+<div class="row g-3 g-lg-4">
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-uppercase text-muted small mb-1">Total students</p>
+                <p class="display-6 mb-0">@Model.TotalStudents</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+                <a class="btn btn-sm btn-outline-primary" asp-controller="Student" asp-action="Index">Manage students</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 shadow-sm h-100 border-start border-success border-3">
+            <div class="card-body">
+                <p class="text-uppercase text-muted small mb-1">Present today</p>
+                <p class="display-6 text-success mb-0">@Model.PresentToday</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+                <a class="btn btn-sm btn-outline-success" asp-controller="Attendance" asp-action="MarkAttendance">Mark attendance</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-4">
+        <div class="card border-0 shadow-sm h-100 border-start border-danger border-3">
+            <div class="card-body">
+                <p class="text-uppercase text-muted small mb-1">Absent today</p>
+                <p class="display-6 text-danger mb-0">@Model.AbsentToday</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0">
+                <a class="btn btn-sm btn-outline-secondary" asp-controller="Attendance" asp-action="Index">View history</a>
+            </div>
+        </div>
+    </div>
+</div>
